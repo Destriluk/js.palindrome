@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="enter word" id="txtinput">
+    <button onclick="check()" >check my word</button>
+    <p id="txtanswer">your answer</p>
+    <script>
+        function check(){
+        let text = document.getElementById('txtinput').value
+        let cleantext = text.toLowerCase().replace(/[^a-z0-9]/g, '')
+        let reversedword = cleantext.split('').reverse().join('')
+        let answer = document.getElementById('txtanswer')
+        if(reversedword == text ){
+            answer.innerHTML = "It is a palindrome"
+        }else{
+          answer.innerHTML = "It is not a palindrome"   
+        }}
+    </script>
+</body>
+</html>
